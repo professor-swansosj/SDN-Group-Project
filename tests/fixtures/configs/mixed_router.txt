@@ -1,0 +1,30 @@
+!
+! NetShield Synthetic Test Fixture
+! Scenario: Mixed Security Router
+! Contains no production data or usable credentials
+!
+version 17.9
+hostname mixed-router-01
+!
+ip domain name netshield.example
+ip ssh version 2
+!
+interface GigabitEthernet0/0
+ description Internal Network
+ ip address 192.0.2.3 255.255.255.0
+ no shutdown
+!
+logging host 192.0.2.100
+logging trap informational
+!
+line vty 0 4
+ password SYNTHETIC_PLACEHOLDER
+ login
+ transport input ssh
+!
+line vty 5 15
+ password SYNTHETIC_PLACEHOLDER
+ login
+ transport input ssh
+!
+end

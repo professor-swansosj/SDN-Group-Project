@@ -1,0 +1,26 @@
+!
+! NetShield Synthetic Test Fixture
+! Scenario: Insecure Router
+! Contains no production data or usable credentials
+!
+version 17.9
+hostname insecure-router-01
+!
+interface GigabitEthernet0/0
+ description Internal Network
+ ip address 192.0.2.2 255.255.255.0
+ no shutdown
+!
+no logging host 192.0.2.100
+!
+line vty 0 4
+ password SYNTHETIC_PLACEHOLDER
+ login
+ transport input telnet
+!
+line vty 5 15
+ password SYNTHETIC_PLACEHOLDER
+ login
+ transport input telnet
+!
+end

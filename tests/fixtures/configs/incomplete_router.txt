@@ -1,0 +1,10 @@
+!
+! NetShield Synthetic Test Fixture
+! Scenario: Interrupted Configuration Collection
+!
+version 17.9
+hostname incomplete-router-01
+!
+interface GigabitEthernet0/0
+ description Internal Network
+ ip address 192.0.2.4 255.255.255.0
