@@ -1,0 +1,82 @@
+{
+    "schema_version": "1.0.0",
+    "description": "Expected NetShield synthetic assessment results",
+    "scenarios": [
+        {
+            "scenario_id": "TEST-001",
+            "fixture": "configs/secure_router.txt",
+            "hostname": "secure-router-01",
+            "collection_status": "SUCCESS",
+            "expected_findings": {
+                "SEC-001": "PASS",
+                "SEC-002": "PASS",
+                "SEC-003": "PASS"
+            },
+            "expected_summary": {
+                "total_checks": 3,
+                "passed": 3,
+                "failed": 0,
+                "errors": 0,
+                "not_applicable": 0,
+                "compliance_percentage": 100.0
+            }
+        },
+        {
+            "scenario_id": "TEST-002",
+            "fixture": "configs/insecure_router.txt",
+            "hostname": "insecure-router-01",
+            "collection_status": "SUCCESS",
+            "expected_findings": {
+                "SEC-001": "FAIL",
+                "SEC-002": "FAIL",
+                "SEC-003": "FAIL"
+            },
+            "expected_summary": {
+                "total_checks": 3,
+                "passed": 0,
+                "failed": 3,
+                "errors": 0,
+                "not_applicable": 0,
+                "compliance_percentage": 0.0
+            }
+        },
+        {
+            "scenario_id": "TEST-003",
+            "fixture": "configs/mixed_router.txt",
+            "hostname": "mixed-router-01",
+            "collection_status": "SUCCESS",
+            "expected_findings": {
+                "SEC-001": "PASS",
+                "SEC-002": "FAIL",
+                "SEC-003": "PASS"
+            },
+            "expected_summary": {
+                "total_checks": 3,
+                "passed": 2,
+                "failed": 1,
+                "errors": 0,
+                "not_applicable": 0,
+                "compliance_percentage": 66.67
+            }
+        },
+        {
+            "scenario_id": "TEST-004",
+            "fixture": "configs/incomplete_router.txt",
+            "hostname": "incomplete-router-01",
+            "collection_status": "FAILED",
+            "expected_findings": {
+                "SEC-001": "ERROR",
+                "SEC-002": "ERROR",
+                "SEC-003": "ERROR"
+            },
+            "expected_summary": {
+                "total_checks": 3,
+                "passed": 0,
+                "failed": 0,
+                "errors": 3,
+                "not_applicable": 0,
+                "compliance_percentage": null
+            }
+        }
+    ]
+}
