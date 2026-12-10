@@ -1,0 +1,7 @@
+# NetShield - Security Dependency Constraints
+# Established following initial dependency security audit.
+# Review periodically against current vulnerability advisories.
+
+GitPython==3.2.1
+pip==26.2
+setuptools==84.1.0

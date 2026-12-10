@@ -1,0 +1,12 @@
+
+# NetShield - Development Dependencies
+
+-r requirements.txt
+
+# Automated testing
+pytest>=8,<10
+pytest-cov>=6,<8
+
+# Security analysis
+bandit>=1.8,<2
+pip-audit>=2.7,<3
