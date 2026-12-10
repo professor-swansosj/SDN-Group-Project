@@ -221,3 +221,44 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+
+
+# NetShield - Security and Data Protection
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+credentials.json
+credentials.yml
+credentials.yaml
+secrets/
+
+# Private keys and certificates
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+
+# Sensitive network configuration data
+data/raw/
+data/collected/
+data/private/
+*.cfg
+
+# Generated security assessment reports
+reports/*
+!reports/.gitkeep
+
+# Operational and diagnostic logs
+logs/*
+!logs/.gitkeep
+*.log
+
+# Local operating system files
+.DS_Store
+
+# Temporary environment backup
+.venv-backup/
