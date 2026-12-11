@@ -141,3 +141,15 @@ Potential future enhancements include:
 - Continuous integration and automated security testing.
 
 These capabilities are outside the initial implementation scope unless explicitly approved by the development team.
+
+## Security Controls and Operational Requirements
+
+The detailed security control register, mandatory
+application startup requirements, failure-handling
+policies, validation evidence and residual risks
+are maintained in:
+
+[Security Controls and Operational Requirements](security_controls.md)
+
+Network collection must not proceed unless all
+applicable security prerequisites are satisfied.

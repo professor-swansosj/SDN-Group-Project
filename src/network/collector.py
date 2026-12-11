@@ -26,7 +26,7 @@ def generate_timestamp() -> str:
     ).replace("+00:00", "Z")
 
 def normalize_ip_address(address: str) -> str:
-    """"Validate and normalize an IPv4 or IPv6 address"""
+    """Validate and normalize an IPv4 or IPv6 address"""
 
     if not isinstance(address, str):
         raise ValueError("IP address must be a string.")
@@ -134,7 +134,7 @@ def extract_hostname(configuration: str) -> str:
             if len(parts) == 2:
                 return parts[1]
 
-    raise ValueError("Valid hostname not found in configuration")
+    raise ValueError("Valid hostname not found in configuration.")
 
 def validate_configuration(configuration: str) -> None:
     """Validate completeness of a synthetic Cisco IOS fixture."""
