@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>NetShield | Network Security Analyzer</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='dashboard.css') }}">
+</head>
+
+<body>
+
+<header class="topbar">
+    <div class="brand">
+        <div class="brand-mark">N</div>
+        <div>
+            <h1>NETSHIELD</h1>
+            <p>NETWORK SECURITY ANALYZER</p>
+        </div>
+    </div>
+
+    <span class="mode">DEMONSTRATION MODE</span>
+</header>
+
+<main class="container">
+
+    <section class="intro">
+        <p class="eyebrow">NETWORK SECURITY INTELLIGENCE</p>
+        <h2>Security Overview</h2>
+        <p>
+            Transforming network configurations into
+            actionable security intelligence.
+        </p>
+    </section>
+
+    <section class="panel controls">
+
+        <form method="get" action="{{ url_for('dashboard') }}">
+
+            <div class="form-field">
+                <label for="device">Assessment target</label>
+
+                <select name="device" id="device">
+
+                    {% for key, device in devices.items() %}
+
+                    <option value="{{ key }}"
+                        {% if key == selected %}selected{% endif %}>
+                        {{ device.label }}
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+            </div>
+
+            <button type="submit">Run Assessment</button>
+
+        </form>
+
+        <div class="target-details">
+            <span>Device: {{ assessment.device }}</span>
+
+            <span class="status
+                {{ 'pass' if result.collection_status == 'SUCCESS'
+                   else 'error' }}">
+                Collection: {{ result.collection_status }}
+            </span>
+        </div>
+
+    </section>
+
+    {% if result.collection_status != "SUCCESS" %}
+
+    <section class="notice">
+        Configuration collection failed.
+        Compliance cannot be determined until a valid
+        configuration is available.
+    </section>
+
+    {% endif %}
+
+    <section class="metrics">
+
+        <article class="panel metric">
+            <p>Policy Compliance</p>
+
+            {% if assessment.compliance_percentage is not none %}
+
+            <strong class="accent">
+                {{ assessment.compliance_percentage }}%
+            </strong>
+
+            <progress
+                value="{{ assessment.compliance_percentage }}"
+                max="100">
+            </progress>
+
+            {% else %}
+
+            <strong>N/A</strong>
+            <small>Insufficient assessment data</small>
+
+            {% endif %}
+
+        </article>
+
+        <article class="panel metric">
+            <p>Total Checks</p>
+            <strong>{{ assessment.total_checks }}</strong>
+            <small>Defined security policies</small>
+        </article>
+
+        <article class="panel metric">
+            <p>Passed</p>
+            <strong class="pass">{{ assessment.passed }}</strong>
+            <small>Policy requirements satisfied</small>
+        </article>
+
+        <article class="panel metric">
+            <p>Failed</p>
+            <strong class="fail">{{ assessment.failed }}</strong>
+            <small>Remediation opportunities</small>
+        </article>
+
+        <article class="panel metric">
+            <p>Errors</p>
+            <strong class="error">{{ assessment.errors }}</strong>
+            <small>Checks requiring investigation</small>
+        </article>
+
+    </section>
+
+    <section class="panel findings">
+
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">ASSESSMENT RESULTS</p>
+                <h2>Security Findings</h2>
+            </div>
+
+            <span class="muted">
+                {{ assessment.total_checks }} policies evaluated
+            </span>
+        </div>
+
+        <div class="table-wrapper">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Rule</th>
+                        <th>Security Assessment</th>
+                        <th>Severity</th>
+                        <th>Status</th>
+                        <th>Evidence</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for finding in assessment.findings %}
+
+                    <tr>
+                        <td class="rule-id">
+                            {{ finding.rule_id }}
+                        </td>
+
+                        <td>
+                            <strong>{{ finding.title }}</strong>
+                            <small>{{ finding.category }}</small>
+                        </td>
+
+                        <td>
+                            <span class="severity
+                                {{ finding.severity | lower }}">
+                                {{ finding.severity }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="status
+                                {{ finding.status | lower }}">
+                                {{ finding.status }}
+                            </span>
+                        </td>
+
+                        <td>{{ finding.evidence }}</td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+            </table>
+
+        </div>
+
+    </section>
+
+    <section class="panel remediation">
+
+        <p class="eyebrow">ACTIONABLE INTELLIGENCE</p>
+        <h2>Recommended Remediation</h2>
+
+        {% for finding in assessment.findings
+           if finding.status == "FAIL" %}
+
+        <article class="recommendation">
+            <div>
+                <span class="rule-id">{{ finding.rule_id }}</span>
+                <h3>{{ finding.title }}</h3>
+            </div>
+            <p>{{ finding.recommendation }}</p>
+        </article>
+
+        {% endfor %}
+
+        {% if assessment.errors > 0 %}
+
+        <article class="recommendation">
+            <h3>Investigate assessment errors</h3>
+            <p>
+                Verify configuration availability and integrity
+                before repeating the assessment.
+            </p>
+        </article>
+
+        {% endif %}
+
+        {% if assessment.failed == 0 and assessment.errors == 0 %}
+
+        <p class="pass">
+            No failed checks against the evaluated policies.
+        </p>
+
+        {% endif %}
+
+    </section>
+
+    <section class="panel metadata">
+
+        <h2>Assessment Details</h2>
+
+        <dl>
+            <dt>Assessment ID</dt>
+            <dd>{{ assessment.assessment_id }}</dd>
+
+            <dt>Timestamp</dt>
+            <dd>{{ assessment.timestamp }}</dd>
+
+            <dt>Collection mode</dt>
+            <dd>Offline synthetic configuration</dd>
+
+            <dt>Not applicable</dt>
+            <dd>{{ assessment.not_applicable }}</dd>
+        </dl>
+
+        <a href="{{ url_for('assessment_api', device_id=selected) }}">
+            View structured JSON assessment
+        </a>
+
+        <p class="muted">
+            Compliance reflects the evaluated NetShield policies,
+            not comprehensive regulatory compliance or overall risk.
+        </p>
+
+    </section>
+
+</main>
+
+<footer>
+    NetShield | Network Security Analyzer
+    <br>
+    Academic cybersecurity project
+</footer>
+
+</body>
+</html>
