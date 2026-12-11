@@ -1,0 +1,27 @@
+# Synthetic inventory for offline assessments.
+# No production devices or credentials are included.
+
+devices:
+  - id: secure
+    hostname: secure-router-01
+    ip_address: 192.0.2.1
+    platform: Cisco IOS-XE
+    configuration: tests/fixtures/configs/secure_router.txt
+
+  - id: mixed
+    hostname: mixed-router-01
+    ip_address: 192.0.2.3
+    platform: Cisco IOS-XE
+    configuration: tests/fixtures/configs/mixed_router.txt
+
+  - id: insecure
+    hostname: insecure-router-01
+    ip_address: 192.0.2.2
+    platform: Cisco IOS-XE
+    configuration: tests/fixtures/configs/insecure_router.txt
+
+  - id: incomplete
+    hostname: incomplete-router-01
+    ip_address: 192.0.2.4
+    platform: Cisco IOS-XE
+    configuration: tests/fixtures/configs/incomplete_router.txt

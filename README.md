@@ -273,3 +273,28 @@ Compliance scores reflect the defined policies, not overall risk.
 Zero Bandit findings do not establish an absence of vulnerabilities.
 
 NetShield is an academic MVP, not a production-ready platform.
+
+## Academic Submission
+
+Florida State College at Jacksonville
+
+Software Defined Networking Group Project
+
+### Submission Documentation
+
+- [Original Assignment Requirements](docs/assignment_requirements.md)
+- [Academic Requirements Alignment](docs/assignment_alignment.md)
+- [Installation Guide](docs/setup.md)
+- [User Guide and API Reference](docs/usage.md)
+- [Final Technical Report](docs/final_report.md)
+
+### Application Entry Point
+
+    python main.py
+
+The original collaborative development history has been
+preserved through a history-preserving repository merge.
+
+### Group Contributions
+
+- [Group Contribution Breakdown](docs/contributions.md)
