@@ -177,8 +177,99 @@ Users must obtain appropriate authorization before connecting to or assessing an
 
 ## Project Status
 
-**Current Phase: Project Foundation**
+**Functional MVP - Technically Accepted**
 
-The development environment, security controls, shared data standards, and collaboration framework have been established and validated.
+Acceptance date: December 11, 2026.
 
-Core network collection, security analysis, dashboard functionality, and application testing are planned for subsequent development phases.
+Accepted technical baseline: 2dcaadb.
+
+The network collector, security analysis engine,
+Flask dashboard and assessment API have been
+implemented, validated and merged into main.
+
+## Implemented Capabilities
+
+- Secure SSH collection infrastructure.
+- Offline configuration collection.
+- Automated security policy evaluation.
+- Standardized findings and recommendations.
+- Policy compliance calculations.
+- Browser-based security dashboard.
+- Structured JSON assessment API.
+
+## Final Technical Validation
+
+| Metric | Result |
+|---|---:|
+| Passing automated tests | 435 |
+| Test pass rate | 100% |
+| Unique test definitions | 197 |
+| Test modules | 11 |
+| Redundant definitions | 0 |
+| Lines scanned by Bandit | 1,597 |
+| Bandit findings | 0 |
+| Broken requirements | 0 |
+
+## Assessment Results
+
+| Configuration | Passed | Failed | Errors | Compliance |
+|---|---:|---:|---:|---:|
+| Secure | 3 | 0 | 0 | 100% |
+| Mixed | 2 | 1 | 0 | 66.67% |
+| Insecure | 0 | 3 | 0 | 0% |
+| Incomplete | 0 | 0 | 3 | N/A |
+
+## Quick Start
+
+From the repository root, activate the environment:
+
+    source .venv/bin/activate
+
+Launch the application:
+
+    python -m flask --app src.web.app run --host 127.0.0.1 --port 5001
+
+Open http://localhost:5001.
+
+For development containers, privately forward port 5001.
+If necessary, restart Flask with --host 0.0.0.0.
+
+No external device or credentials are required for offline use.
+
+## Application Endpoints
+
+| Endpoint | Purpose |
+|---|---|
+| / | Security dashboard |
+| /?device=secure | Selected device assessment |
+| /api/assessment/mixed | JSON assessment |
+| /health | Application health |
+
+## Project Documentation
+
+- [Final Technical Report](docs/final_report.md)
+- [System Architecture](docs/architecture.md)
+- [Shared Data Contract](docs/data_contract.md)
+- [Security Controls](docs/security_controls.md)
+- [Security Traceability](docs/security_traceability.md)
+- [Team Development Workflow](docs/team_workflow.md)
+
+## Future Enhancements and Production Readiness
+
+- Independently trusted external live-device validation.
+- Advanced configuration parsing and AAA support.
+- Expanded security assessment policies.
+- Multi-vendor configuration support.
+- Production authentication and authorization.
+- Production WSGI deployment and TLS.
+- Operational monitoring and assessment history.
+- Continuous security validation.
+
+The browser application uses approved synthetic configurations.
+External live SSH validation remains deferred pending
+independent host-key verification.
+
+Compliance scores reflect the defined policies, not overall risk.
+Zero Bandit findings do not establish an absence of vulnerabilities.
+
+NetShield is an academic MVP, not a production-ready platform.
