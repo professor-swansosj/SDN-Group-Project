@@ -1,210 +1,275 @@
-# SDN Network Automation Group Project
+# NetShield — Network Security Analyzer
 
-Florida State College at Jacksonville - Software Defined Networking Course
+**Transforming network configurations into actionable security intelligence.**
 
-**Project Value:** 100 Points  
-**Group Size:** 2-4 Students  
-**Due Date:** [Insert Date Here]
+## Project Overview
 
-## :triangular_flag_on_post: Learning Goals
+NetShield is a Python-based network security assessment platform designed to automate the collection, analysis, and presentation of network device security configurations.
 
-- Demonstrate proficiency in network automation using industry-standard protocols (RESTCONF, NETCONF, or Netmiko)
-- Integrate AI services to enhance network automation capabilities
-- Apply object-oriented programming principles in a network automation context
-- Create production-quality Python code with proper documentation and structure
-- Collaborate effectively in a team environment to deliver a complete solution
+The project seeks to bridge the gap between technical network configuration data and actionable security decisions. By identifying insecure configurations and presenting structured findings, NetShield aims to improve security visibility, operational efficiency, and configuration consistency.
 
-## :globe_with_meridians: Overview
+## Project Objectives
 
-This capstone group project challenges you to synthesize everything you've learned about network automation throughout this course. You will create an original Python application that either interacts with a Larege Language Mdoel (LLM) for intelligent network operationsor a containerized python web application that backs up a network device using the python `flask` library.
+- Automate authorized, read-only network device configuration collection.
+- Identify insecure configurations through deterministic security rules.
+- Generate standardized security findings and recommendations.
+- Present assessment results through an accessible web-based dashboard.
+- Establish a modular, maintainable, and extensible security assessment framework.
 
-FSCJ is currently in the process of obtaining the necessary components in order to consume a LLM programatically. If an LLM is
-available for your semester you will find the login instructions in your groups homepage in Canvas.
+## System Architecture
 
-You only need to choose one of Core Requirements. If you choose to add more it is certainly encouraged but the minimum is one of each. The idea is that you are introduced to one next generation tool of AI with either Model Context Protocol (MCP), Lang-graph and/or Lang-Chain, Flask Webframework or Django Webframework. That means you will either be making an AI Agent, AI Bot, AI Workflow, or a Containerized Web Application.
+NetShield is organized into four primary development components.
 
-### Core Requirements
+| Component | Responsibility |
+|---|---|
+| Network Collector | Establish authorized device connections and retrieve configuration data. |
+| Security Analyzer | Evaluate configurations against defined security rules. |
+| Web Dashboard | Present assessment findings, severity classifications, and recommendations. |
+| Integration and Testing | Validate component functionality, interoperability, and reliability. |
 
-**Network Automation Component:**
+## Technology Stack
 
-- Interact with network devices using one or more of the following:
-  - **RESTCONF** - RESTful API for network configuration and monitoring
-  - **NETCONF** - Network Configuration Protocol for device management
-  - **Netmiko** - Multi-vendor library for SSH-based device interaction
-  - **Ansible** - Multi-vendor network automation tool written in python
+| Technology | Purpose |
+|---|---|
+| Python 3.11 | Core application development |
+| Netmiko | Network device communication |
+| Flask | Web application framework |
+| PyYAML | Structured configuration management |
+| Docker | Containerized development environment |
+| Git and GitHub | Version control and team collaboration |
+| Pytest | Automated testing |
+| Bandit | Static application security analysis |
+| pip-audit | Python dependency vulnerability assessment |
 
-**ntegration Component:**
+## Security by Design
 
-- Create Python Network Solution (Choose if you want to build with AI or Web Servers)
-  - Create a Python Web Application with the `flask` or `django` python library
-  - The Model Context Protocol SDKs for building AI Agents and Chatbots
-  - Python libraries `langgraph` and/or `langchain` for AI Workflows
-- Solve a real world network problem (Choose One of the Following based on your chosen automation component)
-  - Network device configuration backup and version control
-  - Generate and/or configure routing protocols
-  - Create AI Agents and bots for AI Driven NetOps
-  - A Group Nominated real world problem or solution (Requires Instructor Approval)
+NetShield incorporates security controls throughout its development lifecycle rather than treating security as a final-stage activity.
 
-**Technical Requirements:**
+The development environment includes:
 
-- Object-oriented Python design with classes and methods
-- Proper error handling and logging
-- Configuration management
-- Code documentation and comments
-- Professional README and setup instructions
+- Non-root container operation.
+- Isolated Python virtual environments.
+- Targeted dependency security constraints.
+- Automated dependency vulnerability assessments.
+- System-level Python package remediation.
+- Dependency compatibility and import validation.
+- Credential and sensitive configuration exclusions.
+- Local preservation of security assessment evidence.
 
-### Project Ideas (Choose One or Create Your Own)
+### Validated Security Baseline
 
-1. **Intelligent Network Troubleshooter**: Create a tool that gathers network device information and uses AI to analyze symptoms and suggest solutions
-2. **Configuration Assistant**: Build an AI-powered system that helps generate and validate network configurations based on natural language requirements
-3. **Network Health Monitor**: Develop a monitoring system that uses AI to interpret network metrics and predict potential issues
-4. **Automated Documentation Generator**: Create a system that discovers network topologies and uses AI to generate comprehensive network documentation
-5. **Security Analyzer**: Build a tool that collects security-related information from devices and uses AI to assess vulnerabilities
+The initial dependency assessment identified 54 reported vulnerability advisory entries in the original Python environment.
 
----
+Following targeted remediation, environment isolation, and a clean container rebuild, the final assessments produced the following results:
 
-## :card_file_box: Required File Structure
+| Environment | Packages Assessed | Packages Skipped | Known Vulnerabilities Detected |
+|---|---:|---:|---:|
+| Project | 57 | 0 | 0 |
+| System | 7 | 0 | 0 |
 
-Your project repository must include:
+These results represent a point-in-time Python dependency assessment and do not establish the absence of undiscovered vulnerabilities or operating-system security risks.
 
-```text
-project-root/
-├── README.md                    # Project documentation
-├── main.py                     # Application entry point
-├── requirements.txt             # Python dependencies
-├── config/
-│   ├── __init__.py
-│   ├── settings.py             # Configuration management
-│   └── device_inventory.yaml   # Network device information
-├── src/
-│   ├── __init__.py
-│   ├── network/
-│   │   ├── __init__.py
-│   │   ├── device_manager.py   # Network device interaction
-│   │   └── protocols.py        # Protocol-specific implementations
-│   ├── ai/
-│   │   ├── __init__.py
-│   │   ├── ai_client.py        # AI service integration
-│   │   └── prompts.py          # AI prompt management
-│   └── utils/
-│       ├── __init__.py
-│       ├── logger.py           # Logging configuration
-│       └── helpers.py          # Utility functions
-├── tests/
-│   ├── __init__.py
-│   └── test_main.py           # Unit tests
-├── docs/
-│   ├── setup.md               # Installation guide
-│   ├── usage.md               # User manual
-│   └── architecture.md        # System design documentation
-└── .env.example               # Environment variables template
+## Getting Started
+
+### Prerequisites
+
+- Git
+- Docker Desktop or a compatible Docker environment
+- Visual Studio Code
+- VS Code Dev Containers extension
+
+### Clone the Repository
+
+```bash
+git clone https://github.com/djenn001/NetShield-Network-Security-Analyzer.git
+
+cd NetShield-Network-Security-Analyzer
+
+code .
 ```
 
----
+### Initialize the Development Environment
 
-## :memo: Detailed Instructions
+Open the VS Code Command Palette and select:
 
-### Phase 1: Planning and Design (Week 1)
+```text
+Dev Containers: Reopen in Container
+```
 
-1. **Form your group** and select a project concept
-2. **Research and document** your chosen network automation solution tool
-3. **Select AI or Web Framework** and a problem/solution
-4. **Create a project plan** with timeline and task distribution
-5. **Set up your development environment** and version control
+The development container automatically builds the customized Python image, creates an isolated virtual environment, installs project dependencies, and performs security validation.
 
-### Phase 2: Core Development (Weeks 2-3)
+### Verify the Environment
 
-1. **Implement network device connectivity** using your chosen tools
-2. **Develop core classes and methods** following OOP principles
-3. **Integrate AI service or Web UI Wireframe** with proper API handling or UI Diagrams
-4. **Create basic functionality** connecting network data with AI processing
-5. **Implement error handling** and logging throughout your application
+```bash
+python -m pip check
 
-### Phase 3: Enhancement and Documentation (Week 4)
+python -m pip_audit
 
-1. **Refine and optimize** your code implementation
-2. **Add comprehensive documentation** including Docstrings and comments
-3. **Create user documentation** with setup and usage instructions
-4. **Implement unit tests** for critical functionality
-5. **Prepare demonstration** of your working solution
+python -c "import netmiko, flask, yaml; print('[IMPORTS_OK]')"
+```
 
-### Technical Specifications
+### Configure Environment Variables
 
-**Code Quality:**
+```bash
+cp .env.example .env
+```
 
-- Follow PEP 8 Python style guidelines
-- Use descriptive variable and function names
-- Implement appropriate design patterns
-- Include comprehensive error handling
+Populate the local environment file with authorized device connection information when needed. Environment variables must be loaded through an appropriate mechanism before application execution.
 
-## :page_facing_up: Documentation and Logging
+Never commit credentials, private keys, or sensitive network configurations to the repository.
 
-Your project must include:
+## Repository Structure
 
-- **README.md**: Clear project description, setup instructions, and usage examples
-- **Code Comments**: Inline comments explaining complex logic and decisions
-- **Docstrings**: Function and class documentation following Python conventions
-- **User Documentation**: Step-by-step guides for installation and operation
-- **Logging**: Appropriate logging levels (DEBUG, INFO, WARNING, ERROR) throughout the application
+```text
+NetShield-Network-Security-Analyzer/
+├── .devcontainer/
+│   ├── Dockerfile
+│   └── devcontainer.json
+├── data/
+├── docs/
+│   ├── data_contract.md
+│   └── team_workflow.md
+├── logs/
+├── reports/
+├── scripts/
+│   └── setup_environment.sh
+├── src/
+│   ├── network/
+│   ├── security/
+│   └── web/
+│       ├── static/
+│       └── templates/
+├── tests/
+├── .env.example
+├── .gitignore
+├── constraints.txt
+├── requirements.txt
+├── requirements-dev.txt
+└── README.md
+```
 
-## :green_checkmark: Grading Rubric (100 Points Total)
+## Development Workflow
 
-### Exceptional (95-100 points) - Industry Standard Excellence
+NetShield follows a collaborative feature-branch development model.
 
-- **Network Automation (25 pts)**: Sophisticated implementation with advanced features, excellent error handling, and optimal protocol usage
-- **Solution Type (25 pts)**: Creative and solution that demonstrates a knowlege of production ready comprehensive solutions
-- **Code Quality (25 pts)**: Professional-grade code with excellent OOP design, comprehensive error handling, and optimal performance
-- **Documentation (25 pts)**: Comprehensive, professional documentation including detailed setup guides, API documentation, and architectural diagrams
+Contributors are expected to:
 
-### Proficient (85-94 points) - High Professional Standard
+1. Synchronize with the main branch.
+2. Develop within their designated feature branch.
+3. Implement modular and documented functionality.
+4. Validate changes through testing and security assessments.
+5. Submit pull requests for peer review.
+6. Integrate approved changes into the main branch.
 
-- **Network Automation (22 pts)**: Solid implementation with good error handling and proper protocol usage
-- **Solution Integration (22 pts)**: Full set of utility integration, features, and complete operations
-- **Code Quality (22 pts)**: Clean, well-structured code with good OOP principles and adequate error handling
-- **Documentation (19 pts)**: Complete documentation with clear setup instructions, usage guides, and code comments
+Refer to [Team Development Workflow](docs/team_workflow.md) for additional guidance.
 
-### Developing (75-84 points) - Good Foundation
+## Shared Data Standards
 
-- **Network Automation (20 pts)**: Working network connectivity with basic functionality and some error handling
-- **Solution Integration (20 pts)**: Functional solution that works free of noticable errors
-- **Code Quality (20 pts)**: Functional code with classes and methods, adequate structure
-- **Documentation (15 pts)**: Basic documentation covering essential setup and usage
+All development components must adhere to the standardized data structures established in the [NetShield Shared Data Contract](docs/data_contract.md).
 
-### Beginning (50-74 points) - Basic Implementation
+Consistent data structures support interoperability, reliable security assessments, and independent component development.
 
-- **Network Automation (15 pts)**: Basic network connectivity with minimal functionality
-- **Solution Integration (15 pts)**: Simple solution with limited functionality
-- **Code Quality (15 pts)**: Code works with some object-oriented elements but lacks sophistication
-- **Documentation (5 pts)**: Minimal documentation, basic README
+## Ethical Use
 
-### Needs Improvement (10-49 points) - Incomplete Attempt
+NetShield is intended exclusively for educational purposes, authorized network security assessments, and defensive cybersecurity operations.
 
-- **Network Automation (5 pts)**: Attempted network functionality but non-functional or severely limited
-- **Solution Integration (3 pts)**: A functioning solution with limited success
-- **Code Quality (2 pts)**: Code structure present but significant functionality missing
-- **Documentation (0 pts)**: Little to no documentation
+Users must obtain appropriate authorization before connecting to or assessing any network infrastructure.
 
-### No Submission (0 points)
+## Project Status
 
-- No project submitted or completely non-functional code
+**Functional MVP - Technically Accepted**
 
----
+Acceptance date: December 11, 2026.
 
-## :warning: Important Notes
+Accepted technical baseline: 2dcaadb.
 
-- **Academic Integrity**: While you may reference online resources and documentation, your implementation must be original work
-- **API Credentials**: Never commit API keys or credentials to your repository. Use environment variables and provide a `.env.example` file
-- **Testing**: Test your solution thoroughly with actual network devices (use simulators if physical devices unavailable)
-- **Collaboration**: All group members must contribute meaningfully to the project. Include a contribution breakdown in your documentation
-- **Presentation**: Be prepared to demonstrate your working solution and explain your design decisions
+The network collector, security analysis engine,
+Flask dashboard and assessment API have been
+implemented, validated and merged into main.
 
-## :rocket: Getting Started
+## Implemented Capabilities
 
-1. Clone this repository to your development environment
-2. Review the `requirements.txt` file and install dependencies
-3. Examine the project structure and begin planning your implementation
-4. Set up your development environment with necessary tools and credentials
-5. Begin with a simple proof-of-concept connecting to a network device
-6. Incrementally add AI functionality and enhance your solution
+- Secure SSH collection infrastructure.
+- Offline configuration collection.
+- Automated security policy evaluation.
+- Standardized findings and recommendations.
+- Policy compliance calculations.
+- Browser-based security dashboard.
+- Structured JSON assessment API.
 
-**Good luck, and create something amazing!** 🚀
+## Final Technical Validation
+
+| Metric | Result |
+|---|---:|
+| Passing automated tests | 435 |
+| Test pass rate | 100% |
+| Unique test definitions | 197 |
+| Test modules | 11 |
+| Redundant definitions | 0 |
+| Lines scanned by Bandit | 1,597 |
+| Bandit findings | 0 |
+| Broken requirements | 0 |
+
+## Assessment Results
+
+| Configuration | Passed | Failed | Errors | Compliance |
+|---|---:|---:|---:|---:|
+| Secure | 3 | 0 | 0 | 100% |
+| Mixed | 2 | 1 | 0 | 66.67% |
+| Insecure | 0 | 3 | 0 | 0% |
+| Incomplete | 0 | 0 | 3 | N/A |
+
+## Quick Start
+
+From the repository root, activate the environment:
+
+    source .venv/bin/activate
+
+Launch the application:
+
+    python -m flask --app src.web.app run --host 127.0.0.1 --port 5001
+
+Open http://localhost:5001.
+
+For development containers, privately forward port 5001.
+If necessary, restart Flask with --host 0.0.0.0.
+
+No external device or credentials are required for offline use.
+
+## Application Endpoints
+
+| Endpoint | Purpose |
+|---|---|
+| / | Security dashboard |
+| /?device=secure | Selected device assessment |
+| /api/assessment/mixed | JSON assessment |
+| /health | Application health |
+
+## Project Documentation
+
+- [Final Technical Report](docs/final_report.md)
+- [System Architecture](docs/architecture.md)
+- [Shared Data Contract](docs/data_contract.md)
+- [Security Controls](docs/security_controls.md)
+- [Security Traceability](docs/security_traceability.md)
+- [Team Development Workflow](docs/team_workflow.md)
+
+## Future Enhancements and Production Readiness
+
+- Independently trusted external live-device validation.
+- Advanced configuration parsing and AAA support.
+- Expanded security assessment policies.
+- Multi-vendor configuration support.
+- Production authentication and authorization.
+- Production WSGI deployment and TLS.
+- Operational monitoring and assessment history.
+- Continuous security validation.
+
+The browser application uses approved synthetic configurations.
+External live SSH validation remains deferred pending
+independent host-key verification.
+
+Compliance scores reflect the defined policies, not overall risk.
+Zero Bandit findings do not establish an absence of vulnerabilities.
+
+NetShield is an academic MVP, not a production-ready platform.

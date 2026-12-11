@@ -1,0 +1,10 @@
+# NetShield - Application Dependencies
+
+# Network connectivity
+netmiko>=4.4,<5
+
+# Web application
+Flask>=3.1,<4
+
+# Configuration management
+PyYAML>=6.0,<7
