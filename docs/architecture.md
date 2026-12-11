@@ -153,3 +153,48 @@ are maintained in:
 
 Network collection must not proceed unless all
 applicable security prerequisites are satisfied.
+
+
+## Final MVP Implementation
+
+Technically accepted December 11, 2026, at commit 2dcaadb.
+
+| Component | Implementation |
+|---|---|
+| Network collection | src/network/collector.py |
+| Unified collection service | src/network/service.py |
+| Connection lifecycle | src/network/connection.py |
+| Configuration retrieval | src/network/retrieval.py |
+| Credential management | src/network/credentials.py |
+| SSH trust | src/network/ssh_trust.py |
+| Endpoint validation | src/network/endpoint.py |
+| Operational errors | src/network/errors.py |
+| Logging security | src/network/logging_security.py |
+| Configuration parser | src/security/parser.py |
+| Security rules | src/security/rules.py |
+| Assessment engine | src/security/analyzer.py |
+| Flask application | src/web/app.py |
+| Dashboard template | src/web/templates/dashboard.html |
+| Dashboard styling | src/web/static/dashboard.css |
+
+### Integrated Data Flow
+
+1. Approved synthetic configuration.
+2. Unified collection service.
+3. Standardized device record.
+4. Configuration parser.
+5. Security policy evaluation.
+6. Standardized findings and compliance summary.
+7. Flask dashboard and JSON API.
+
+### Security Boundary
+
+The browser interface accepts only predefined assessment targets.
+Raw configurations are excluded from assessment responses.
+
+Live SSH collection remains separate from the browser interface.
+
+External live-device validation and production deployment
+remain future enhancements.
+
+See the [Final Technical Report](final_report.md).
