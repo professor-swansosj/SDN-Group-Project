@@ -1,0 +1,746 @@
+
+2026-12-11 08:09:19,077 - INFO - Starting Flask application at 2026-12-11 08:09:19.077575
+2026-12-11 08:09:19,089 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://172.17.0.2:5000
+2026-12-11 08:09:19,089 - INFO - [33mPress CTRL+C to quit[0m
+2026-12-11 08:09:22,177 - INFO - Accessed index route
+2026-12-11 08:09:22,178 - INFO - Rendering index page
+2026-12-11 08:09:22,178 - INFO - Rendering index page with message and status
+2026-12-11 08:09:22,188 - INFO - 127.0.0.1 - - [11/Dec/2026 08:09:22] "GET / HTTP/1.1" 200 -
+2026-12-11 08:09:40,335 - INFO - Accessed index route
+2026-12-11 08:09:40,337 - INFO - Rendering index page
+2026-12-11 08:09:40,340 - INFO - POST request received for backup operation
+2026-12-11 08:09:40,341 - INFO - Attempting to perform backup operation
+2026-12-11 08:09:40,342 - INFO - START_BACKUP_STARTED
+2026-12-11 08:09:43,680 - ERROR - BACKUP_FAILED: NetmikoTimeoutException: DNS failure--the hostname you provided was not resolvable in DNS: f:22
+2026-12-11 08:09:43,681 - ERROR - Backup operation failed: DNS failure--the hostname you provided was not resolvable in DNS: f:22
+2026-12-11 08:09:43,682 - ERROR - Exception details for general error:
+Traceback (most recent call last):
+  File "/home/vscode/.local/lib/python3.11/site-packages/netmiko/base_connection.py", line 1153, in establish_connection
+    self.remote_conn_pre.connect(**ssh_connect_params)
+  File "/home/vscode/.local/lib/python3.11/site-packages/paramiko/client.py", line 355, in connect
+    to_try = list(self._families_and_addresses(hostname, port))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vscode/.local/lib/python3.11/site-packages/paramiko/client.py", line 201, in _families_and_addresses
+    addrinfos = socket.getaddrinfo(
+                ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/socket.py", line 974, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspaces/SDN-Group-Project/src/app.py", line 60, in index
+    message = backup_configuration(
+              ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/SDN-Group-Project/src/backup.py", line 160, in backup_configuration
+    return backup.run_backup()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/SDN-Group-Project/src/backup.py", line 91, in run_backup
+    with ConnectHandler(**self.device) as connection:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vscode/.local/lib/python3.11/site-packages/netmiko/ssh_dispatcher.py", line 516, in ConnectHandler
+    return ConnectionClass(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vscode/.local/lib/python3.11/site-packages/netmiko/base_connection.py", line 491, in __init__
+    self._open()
+  File "/home/vscode/.local/lib/python3.11/site-packages/netmiko/base_connection.py", line 509, in _open
+    self.establish_connection()
+  File "/home/vscode/.local/lib/python3.11/site-packages/netmiko/base_connection.py", line 1175, in establish_connection
+    raise NetmikoTimeoutException(msg)
+netmiko.exceptions.NetmikoTimeoutException: DNS failure--the hostname you provided was not resolvable in DNS: f:22
+2026-12-11 08:09:43,696 - INFO - 127.0.0.1 - - [11/Dec/2026 08:09:43] "[32mPOST / HTTP/1.1[0m" 302 -
+2026-12-11 08:09:43,707 - INFO - Accessed index route
+2026-12-11 08:09:43,709 - INFO - Rendering index page
+2026-12-11 08:09:43,713 - INFO - Rendering index page with message and status
+2026-12-11 08:09:43,714 - INFO - 127.0.0.1 - - [11/Dec/2026 08:09:43] "GET / HTTP/1.1" 200 -
+2026-12-11 08:09:53,927 - INFO - Accessed index route
+2026-12-11 08:09:53,929 - INFO - Rendering index page
+2026-12-11 08:09:53,933 - INFO - POST request received for backup operation
+2026-12-11 08:09:53,933 - INFO - Attempting to perform backup operation
+2026-12-11 08:09:53,934 - INFO - START_BACKUP_STARTED
+2026-12-11 08:09:54,067 - INFO - Connected (version 2.0, client Cisco-1.25)
+2026-12-11 08:09:56,109 - INFO - Authentication (password) failed.
+2026-12-11 08:09:56,111 - ERROR - BACKUP_FAILED: NetmikoAuthenticationException: Authentication to device failed.
+
+Common causes of this problem are:
+1. Invalid username and password
+2. Incorrect SSH-key file
+3. Connecting to the wrong device
+
+Device settings: cisco_ios devnetsandboxiosxec8k.cisco.com:22
+
+
+Authentication failed.
+2026-12-11 08:09:56,114 - ERROR - Backup operation failed: Authentication to device failed.
+
+Common causes of this problem are:
+1. Invalid username and password
+2. Incorrect SSH-key file
+3. Connecting to the wrong device
+
+Device settings: cisco_ios devnetsandboxiosxec8k.cisco.com:22
+
+
+Authentication failed.
+2026-12-11 08:09:56,116 - ERROR - Exception details for general error:
+Traceback (most recent call last):
+  File "/home/vscode/.local/lib/python3.11/site-packages/netmiko/base_connection.py", line 1153, in establish_connection
+    self.remote_conn_pre.connect(**ssh_connect_params)
+  File "/home/vscode/.local/lib/python3.11/site-packages/paramiko/client.py", line 477, in connect
+    self._auth(
+  File "/home/vscode/.local/lib/python3.11/site-packages/paramiko/client.py", line 779, in _auth
+    raise saved_exception
+  File "/home/vscode/.local/lib/python3.11/site-packages/paramiko/client.py", line 766, in _auth
+    self._transport.auth_password(username, password)
+  File "/home/vscode/.local/lib/python3.11/site-packages/paramiko/transport.py", line 1534, in auth_password
+    return self.auth_handler.wait_for_response(my_event)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vscode/.local/lib/python3.11/site-packages/paramiko/auth_handler.py", line 227, in wait_for_response
+    raise e
+paramiko.ssh_exception.AuthenticationException: Authentication failed.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspaces/SDN-Group-Project/src/app.py", line 60, in index
+    message = backup_configuration(
+              ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/SDN-Group-Project/src/backup.py", line 160, in backup_configuration
+    return backup.run_backup()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/SDN-Group-Project/src/backup.py", line 91, in run_backup
+    with ConnectHandler(**self.device) as connection:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vscode/.local/lib/python3.11/site-packages/netmiko/ssh_dispatcher.py", line 516, in ConnectHandler
+    return ConnectionClass(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vscode/.local/lib/python3.11/site-packages/netmiko/base_connection.py", line 491, in __init__
+    self._open()
+  File "/home/vscode/.local/lib/python3.11/site-packages/netmiko/base_connection.py", line 509, in _open
+    self.establish_connection()
+  File "/home/vscode/.local/lib/python3.11/site-packages/netmiko/base_connection.py", line 1190, in establish_connection
+    raise NetmikoAuthenticationException(msg)
+netmiko.exceptions.NetmikoAuthenticationException: Authentication to device failed.
+
+Common causes of this problem are:
+1. Invalid username and password
+2. Incorrect SSH-key file
+3. Connecting to the wrong device
+
+Device settings: cisco_ios devnetsandboxiosxec8k.cisco.com:22
+
+
+Authentication failed.
+2026-12-11 08:09:56,153 - INFO - 127.0.0.1 - - [11/Dec/2026 08:09:56] "[32mPOST / HTTP/1.1[0m" 302 -
+2026-12-11 08:09:56,166 - INFO - Accessed index route
+2026-12-11 08:09:56,167 - INFO - Rendering index page
+2026-12-11 08:09:56,168 - INFO - Rendering index page with message and status
+2026-12-11 08:09:56,172 - INFO - 127.0.0.1 - - [11/Dec/2026 08:09:56] "GET / HTTP/1.1" 200 -
+2026-12-11 08:10:08,516 - INFO - Accessed index route
+2026-12-11 08:10:08,516 - INFO - Rendering index page
+2026-12-11 08:10:08,517 - INFO - POST request received for backup operation
+2026-12-11 08:10:08,517 - INFO - Attempting to perform backup operation
+2026-12-11 08:10:08,518 - INFO - START_BACKUP_STARTED
+2026-12-11 08:10:08,657 - INFO - Connected (version 2.0, client Cisco-1.25)
+2026-12-11 08:10:10,736 - INFO - Authentication (password) failed.
+2026-12-11 08:10:10,739 - ERROR - BACKUP_FAILED: NetmikoAuthenticationException: Authentication to device failed.
+
+Common causes of this problem are:
+1. Invalid username and password
+2. Incorrect SSH-key file
+3. Connecting to the wrong device
+
+Device settings: cisco_ios devnetsandboxiosxec8k.cisco.com:22
+
+
+Authentication failed.
+2026-12-11 08:10:10,743 - ERROR - Backup operation failed: Authentication to device failed.
+
+Common causes of this problem are:
+1. Invalid username and password
+2. Incorrect SSH-key file
+3. Connecting to the wrong device
+
+Device settings: cisco_ios devnetsandboxiosxec8k.cisco.com:22
+
+
+Authentication failed.
+2026-12-11 08:10:10,745 - ERROR - Exception details for general error:
+Traceback (most recent call last):
+  File "/home/vscode/.local/lib/python3.11/site-packages/netmiko/base_connection.py", line 1153, in establish_connection
+    self.remote_conn_pre.connect(**ssh_connect_params)
+  File "/home/vscode/.local/lib/python3.11/site-packages/paramiko/client.py", line 477, in connect
+    self._auth(
+  File "/home/vscode/.local/lib/python3.11/site-packages/paramiko/client.py", line 779, in _auth
+    raise saved_exception
+  File "/home/vscode/.local/lib/python3.11/site-packages/paramiko/client.py", line 766, in _auth
+    self._transport.auth_password(username, password)
+  File "/home/vscode/.local/lib/python3.11/site-packages/paramiko/transport.py", line 1534, in auth_password
+    return self.auth_handler.wait_for_response(my_event)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vscode/.local/lib/python3.11/site-packages/paramiko/auth_handler.py", line 227, in wait_for_response
+    raise e
+paramiko.ssh_exception.AuthenticationException: Authentication failed.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspaces/SDN-Group-Project/src/app.py", line 60, in index
+    message = backup_configuration(
+              ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/SDN-Group-Project/src/backup.py", line 160, in backup_configuration
+    return backup.run_backup()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/SDN-Group-Project/src/backup.py", line 91, in run_backup
+    with ConnectHandler(**self.device) as connection:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vscode/.local/lib/python3.11/site-packages/netmiko/ssh_dispatcher.py", line 516, in ConnectHandler
+    return ConnectionClass(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vscode/.local/lib/python3.11/site-packages/netmiko/base_connection.py", line 491, in __init__
+    self._open()
+  File "/home/vscode/.local/lib/python3.11/site-packages/netmiko/base_connection.py", line 509, in _open
+    self.establish_connection()
+  File "/home/vscode/.local/lib/python3.11/site-packages/netmiko/base_connection.py", line 1190, in establish_connection
+    raise NetmikoAuthenticationException(msg)
+netmiko.exceptions.NetmikoAuthenticationException: Authentication to device failed.
+
+Common causes of this problem are:
+1. Invalid username and password
+2. Incorrect SSH-key file
+3. Connecting to the wrong device
+
+Device settings: cisco_ios devnetsandboxiosxec8k.cisco.com:22
+
+
+Authentication failed.
+2026-12-11 08:10:10,766 - INFO - 127.0.0.1 - - [11/Dec/2026 08:10:10] "[32mPOST / HTTP/1.1[0m" 302 -
+2026-12-11 08:10:10,789 - INFO - Accessed index route
+2026-12-11 08:10:10,792 - INFO - Rendering index page
+2026-12-11 08:10:10,794 - INFO - Rendering index page with message and status
+2026-12-11 08:10:10,795 - INFO - 127.0.0.1 - - [11/Dec/2026 08:10:10] "GET / HTTP/1.1" 200 -
+2026-12-11 08:10:29,509 - INFO - Accessed index route
+2026-12-11 08:10:29,510 - INFO - Rendering index page
+2026-12-11 08:10:29,511 - INFO - POST request received for backup operation
+2026-12-11 08:10:29,511 - INFO - Attempting to perform backup operation
+2026-12-11 08:10:29,512 - INFO - START_BACKUP_STARTED
+2026-12-11 08:10:29,651 - INFO - Connected (version 2.0, client Cisco-1.25)
+2026-12-11 08:10:29,905 - INFO - Authentication (password) successful!
+2026-12-11 08:10:33,930 - INFO - SSH_CONNECTION_SUCCESSFUL
+2026-12-11 08:10:33,936 - INFO - RETRIEVING_RUNNING_CONFIGURATION
+2026-12-11 08:10:34,455 - INFO - RUNNING_CONFIGURATION_RETRIEVED
+2026-12-11 08:10:34,544 - INFO - BACKUP_SUCCESS: backups/devnet_running_config_20261211_081034_533088.txt
+2026-12-11 08:10:34,545 - INFO - Backup operation successful
+2026-12-11 08:10:34,547 - INFO - 127.0.0.1 - - [11/Dec/2026 08:10:34] "[32mPOST / HTTP/1.1[0m" 302 -
+2026-12-11 08:10:34,567 - INFO - Accessed index route
+2026-12-11 08:10:34,570 - INFO - Rendering index page
+2026-12-11 08:10:34,574 - INFO - Rendering index page with message and status
+2026-12-11 08:10:34,576 - INFO - 127.0.0.1 - - [11/Dec/2026 08:10:34] "GET / HTTP/1.1" 200 -
+2026-12-11 14:06:34,285 - INFO - Starting Flask application at 2026-12-11 14:06:34.285681
+2026-12-11 14:06:34,298 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://172.17.0.2:5000
+2026-12-11 14:06:34,298 - INFO - [33mPress CTRL+C to quit[0m
+2026-12-11 14:06:50,980 - INFO - Accessed index route
+2026-12-11 14:06:50,981 - INFO - Rendering index page
+2026-12-11 14:06:50,982 - INFO - Rendering index page with message and status
+2026-12-11 14:06:51,001 - INFO - 127.0.0.1 - - [11/Dec/2026 14:06:51] "GET / HTTP/1.1" 200 -
+2026-12-11 14:06:51,076 - INFO - 127.0.0.1 - - [11/Dec/2026 14:06:51] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-12-11 14:07:12,306 - INFO - Accessed index route
+2026-12-11 14:07:12,307 - INFO - Rendering index page
+2026-12-11 14:07:12,308 - INFO - POST request received for backup operation
+2026-12-11 14:07:12,309 - INFO - Attempting to perform backup operation
+2026-12-11 14:07:12,309 - INFO - START_BACKUP_STARTED
+2026-12-11 14:07:12,496 - INFO - Connected (version 2.0, client Cisco-1.25)
+2026-12-11 14:07:14,799 - INFO - Authentication (password) failed.
+2026-12-11 14:07:14,802 - ERROR - BACKUP_FAILED: NetmikoAuthenticationException: Authentication to device failed.
+
+Common causes of this problem are:
+1. Invalid username and password
+2. Incorrect SSH-key file
+3. Connecting to the wrong device
+
+Device settings: cisco_ios devnetsandboxiosxec8k.cisco.com:22
+
+
+Authentication failed.
+2026-12-11 14:07:14,805 - ERROR - Backup operation failed: Authentication to device failed.
+
+Common causes of this problem are:
+1. Invalid username and password
+2. Incorrect SSH-key file
+3. Connecting to the wrong device
+
+Device settings: cisco_ios devnetsandboxiosxec8k.cisco.com:22
+
+
+Authentication failed.
+2026-12-11 14:07:14,808 - ERROR - Exception details for general error:
+Traceback (most recent call last):
+  File "/home/vscode/.local/lib/python3.11/site-packages/netmiko/base_connection.py", line 1153, in establish_connection
+    self.remote_conn_pre.connect(**ssh_connect_params)
+  File "/home/vscode/.local/lib/python3.11/site-packages/paramiko/client.py", line 477, in connect
+    self._auth(
+  File "/home/vscode/.local/lib/python3.11/site-packages/paramiko/client.py", line 779, in _auth
+    raise saved_exception
+  File "/home/vscode/.local/lib/python3.11/site-packages/paramiko/client.py", line 766, in _auth
+    self._transport.auth_password(username, password)
+  File "/home/vscode/.local/lib/python3.11/site-packages/paramiko/transport.py", line 1534, in auth_password
+    return self.auth_handler.wait_for_response(my_event)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vscode/.local/lib/python3.11/site-packages/paramiko/auth_handler.py", line 227, in wait_for_response
+    raise e
+paramiko.ssh_exception.AuthenticationException: Authentication failed.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspaces/SDN-Group-Project/src/app.py", line 60, in index
+    message = backup_configuration(
+              ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/SDN-Group-Project/src/backup.py", line 160, in backup_configuration
+    return backup.run_backup()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/SDN-Group-Project/src/backup.py", line 91, in run_backup
+    with ConnectHandler(**self.device) as connection:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vscode/.local/lib/python3.11/site-packages/netmiko/ssh_dispatcher.py", line 516, in ConnectHandler
+    return ConnectionClass(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vscode/.local/lib/python3.11/site-packages/netmiko/base_connection.py", line 491, in __init__
+    self._open()
+  File "/home/vscode/.local/lib/python3.11/site-packages/netmiko/base_connection.py", line 509, in _open
+    self.establish_connection()
+  File "/home/vscode/.local/lib/python3.11/site-packages/netmiko/base_connection.py", line 1190, in establish_connection
+    raise NetmikoAuthenticationException(msg)
+netmiko.exceptions.NetmikoAuthenticationException: Authentication to device failed.
+
+Common causes of this problem are:
+1. Invalid username and password
+2. Incorrect SSH-key file
+3. Connecting to the wrong device
+
+Device settings: cisco_ios devnetsandboxiosxec8k.cisco.com:22
+
+
+Authentication failed.
+2026-12-11 14:07:14,843 - INFO - 127.0.0.1 - - [11/Dec/2026 14:07:14] "[32mPOST / HTTP/1.1[0m" 302 -
+2026-12-11 14:07:14,853 - INFO - Accessed index route
+2026-12-11 14:07:14,854 - INFO - Rendering index page
+2026-12-11 14:07:14,855 - INFO - Rendering index page with message and status
+2026-12-11 14:07:14,859 - INFO - 127.0.0.1 - - [11/Dec/2026 14:07:14] "GET / HTTP/1.1" 200 -
+2026-12-11 14:08:02,546 - INFO - Accessed index route
+2026-12-11 14:08:02,547 - INFO - Rendering index page
+2026-12-11 14:08:02,549 - INFO - POST request received for backup operation
+2026-12-11 14:08:02,549 - INFO - Attempting to perform backup operation
+2026-12-11 14:08:02,550 - INFO - START_BACKUP_STARTED
+2026-12-11 14:08:02,552 - ERROR - BACKUP_FAILED: NetmikoTimeoutException: DNS failure--the hostname you provided was not resolvable in DNS: cool pc:22
+2026-12-11 14:08:02,553 - ERROR - Backup operation failed: DNS failure--the hostname you provided was not resolvable in DNS: cool pc:22
+2026-12-11 14:08:02,553 - ERROR - Exception details for general error:
+Traceback (most recent call last):
+  File "/home/vscode/.local/lib/python3.11/site-packages/netmiko/base_connection.py", line 1153, in establish_connection
+    self.remote_conn_pre.connect(**ssh_connect_params)
+  File "/home/vscode/.local/lib/python3.11/site-packages/paramiko/client.py", line 355, in connect
+    to_try = list(self._families_and_addresses(hostname, port))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vscode/.local/lib/python3.11/site-packages/paramiko/client.py", line 201, in _families_and_addresses
+    addrinfos = socket.getaddrinfo(
+                ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/socket.py", line 974, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspaces/SDN-Group-Project/src/app.py", line 60, in index
+    message = backup_configuration(
+              ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/SDN-Group-Project/src/backup.py", line 160, in backup_configuration
+    return backup.run_backup()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/SDN-Group-Project/src/backup.py", line 91, in run_backup
+    with ConnectHandler(**self.device) as connection:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vscode/.local/lib/python3.11/site-packages/netmiko/ssh_dispatcher.py", line 516, in ConnectHandler
+    return ConnectionClass(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vscode/.local/lib/python3.11/site-packages/netmiko/base_connection.py", line 491, in __init__
+    self._open()
+  File "/home/vscode/.local/lib/python3.11/site-packages/netmiko/base_connection.py", line 509, in _open
+    self.establish_connection()
+  File "/home/vscode/.local/lib/python3.11/site-packages/netmiko/base_connection.py", line 1175, in establish_connection
+    raise NetmikoTimeoutException(msg)
+netmiko.exceptions.NetmikoTimeoutException: DNS failure--the hostname you provided was not resolvable in DNS: cool pc:22
+2026-12-11 14:08:02,560 - INFO - 127.0.0.1 - - [11/Dec/2026 14:08:02] "[32mPOST / HTTP/1.1[0m" 302 -
+2026-12-11 14:08:02,572 - INFO - Accessed index route
+2026-12-11 14:08:02,576 - INFO - Rendering index page
+2026-12-11 14:08:02,587 - INFO - Rendering index page with message and status
+2026-12-11 14:08:02,588 - INFO - 127.0.0.1 - - [11/Dec/2026 14:08:02] "GET / HTTP/1.1" 200 -
+2026-12-11 14:09:08,152 - INFO - Accessed index route
+2026-12-11 14:09:08,153 - INFO - Rendering index page
+2026-12-11 14:09:08,154 - INFO - Rendering index page with message and status
+2026-12-11 14:09:08,154 - INFO - 127.0.0.1 - - [11/Dec/2026 14:09:08] "GET / HTTP/1.1" 200 -
+2026-12-12 16:33:22,745 - INFO - Starting Flask application at 2026-12-12 16:33:22.745483
+2026-12-12 16:33:22,755 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://172.17.0.2:5000
+2026-12-12 16:33:22,755 - INFO - [33mPress CTRL+C to quit[0m
+2026-12-12 16:33:52,759 - INFO - Accessed index route
+2026-12-12 16:33:52,760 - INFO - Rendering index page
+2026-12-12 16:33:52,760 - INFO - Rendering index page with message and status
+2026-12-12 16:33:52,782 - INFO - 127.0.0.1 - - [12/Dec/2026 16:33:52] "GET / HTTP/1.1" 200 -
+2026-12-12 16:33:52,860 - INFO - 127.0.0.1 - - [12/Dec/2026 16:33:52] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-12-12 16:34:02,117 - INFO - Accessed index route
+2026-12-12 16:34:02,118 - INFO - Rendering index page
+2026-12-12 16:34:02,119 - INFO - POST request received for backup operation
+2026-12-12 16:34:02,120 - INFO - Attempting to perform backup operation
+2026-12-12 16:34:02,121 - INFO - START_BACKUP_STARTED
+2026-12-12 16:34:02,297 - INFO - Connected (version 2.0, client Cisco-1.25)
+2026-12-12 16:34:04,535 - INFO - Authentication (password) failed.
+2026-12-12 16:34:04,544 - ERROR - BACKUP_FAILED: NetmikoAuthenticationException: Authentication to device failed.
+
+Common causes of this problem are:
+1. Invalid username and password
+2. Incorrect SSH-key file
+3. Connecting to the wrong device
+
+Device settings: cisco_ios devnetsandboxiosxec8k.cisco.com:22
+
+
+Authentication failed.
+2026-12-12 16:34:04,547 - ERROR - Backup operation failed: Authentication to device failed.
+
+Common causes of this problem are:
+1. Invalid username and password
+2. Incorrect SSH-key file
+3. Connecting to the wrong device
+
+Device settings: cisco_ios devnetsandboxiosxec8k.cisco.com:22
+
+
+Authentication failed.
+2026-12-12 16:34:04,550 - ERROR - Exception details for general error:
+Traceback (most recent call last):
+  File "/home/vscode/.local/lib/python3.11/site-packages/netmiko/base_connection.py", line 1153, in establish_connection
+    self.remote_conn_pre.connect(**ssh_connect_params)
+  File "/home/vscode/.local/lib/python3.11/site-packages/paramiko/client.py", line 477, in connect
+    self._auth(
+  File "/home/vscode/.local/lib/python3.11/site-packages/paramiko/client.py", line 779, in _auth
+    raise saved_exception
+  File "/home/vscode/.local/lib/python3.11/site-packages/paramiko/client.py", line 766, in _auth
+    self._transport.auth_password(username, password)
+  File "/home/vscode/.local/lib/python3.11/site-packages/paramiko/transport.py", line 1534, in auth_password
+    return self.auth_handler.wait_for_response(my_event)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vscode/.local/lib/python3.11/site-packages/paramiko/auth_handler.py", line 227, in wait_for_response
+    raise e
+paramiko.ssh_exception.AuthenticationException: Authentication failed.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspaces/SDN-Group-Project/src/app.py", line 60, in index
+    message = backup_configuration(
+              ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/SDN-Group-Project/src/backup.py", line 135, in backup_configuration
+    return backup.run_backup()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/SDN-Group-Project/src/backup.py", line 66, in run_backup
+    with ConnectHandler(**self.device) as connection:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vscode/.local/lib/python3.11/site-packages/netmiko/ssh_dispatcher.py", line 516, in ConnectHandler
+    return ConnectionClass(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vscode/.local/lib/python3.11/site-packages/netmiko/base_connection.py", line 491, in __init__
+    self._open()
+  File "/home/vscode/.local/lib/python3.11/site-packages/netmiko/base_connection.py", line 509, in _open
+    self.establish_connection()
+  File "/home/vscode/.local/lib/python3.11/site-packages/netmiko/base_connection.py", line 1190, in establish_connection
+    raise NetmikoAuthenticationException(msg)
+netmiko.exceptions.NetmikoAuthenticationException: Authentication to device failed.
+
+Common causes of this problem are:
+1. Invalid username and password
+2. Incorrect SSH-key file
+3. Connecting to the wrong device
+
+Device settings: cisco_ios devnetsandboxiosxec8k.cisco.com:22
+
+
+Authentication failed.
+2026-12-12 16:34:04,609 - INFO - 127.0.0.1 - - [12/Dec/2026 16:34:04] "[32mPOST / HTTP/1.1[0m" 302 -
+2026-12-12 16:34:04,618 - INFO - Accessed index route
+2026-12-12 16:34:04,619 - INFO - Rendering index page
+2026-12-12 16:34:04,628 - INFO - Rendering index page with message and status
+2026-12-12 16:34:04,632 - INFO - 127.0.0.1 - - [12/Dec/2026 16:34:04] "GET / HTTP/1.1" 200 -
+2026-12-12 16:50:36,786 - INFO - Starting Flask application at 2026-12-12 16:50:36.786941
+2026-12-12 16:50:36,798 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://172.17.0.2:5000
+2026-12-12 16:50:36,798 - INFO - [33mPress CTRL+C to quit[0m
+2026-12-12 16:50:40,395 - INFO - Accessed index route
+2026-12-12 16:50:40,396 - INFO - Rendering index page
+2026-12-12 16:50:40,396 - INFO - Rendering index page with message and status
+2026-12-12 16:50:40,405 - INFO - 127.0.0.1 - - [12/Dec/2026 16:50:40] "GET / HTTP/1.1" 200 -
+2026-12-12 16:50:43,438 - INFO - Accessed index route
+2026-12-12 16:50:43,443 - INFO - Rendering index page
+2026-12-12 16:50:43,444 - INFO - POST request received for backup operation
+2026-12-12 16:50:43,445 - INFO - Attempting to perform backup operation
+2026-12-12 16:50:43,446 - INFO - START_BACKUP_STARTED
+2026-12-12 16:50:43,595 - INFO - Connected (version 2.0, client Cisco-1.25)
+2026-12-12 16:50:45,826 - INFO - Authentication (password) failed.
+2026-12-12 16:50:45,827 - ERROR - BACKUP_FAILED: NetmikoAuthenticationException: Authentication to device failed.
+
+Common causes of this problem are:
+1. Invalid username and password
+2. Incorrect SSH-key file
+3. Connecting to the wrong device
+
+Device settings: cisco_ios devnetsandboxiosxec8k.cisco.com:22
+
+
+Authentication failed.
+2026-12-12 16:50:45,829 - ERROR - Backup operation failed: Authentication to device failed.
+
+Common causes of this problem are:
+1. Invalid username and password
+2. Incorrect SSH-key file
+3. Connecting to the wrong device
+
+Device settings: cisco_ios devnetsandboxiosxec8k.cisco.com:22
+
+
+Authentication failed.
+2026-12-12 16:50:45,830 - ERROR - Exception details for general error:
+Traceback (most recent call last):
+  File "/home/vscode/.local/lib/python3.11/site-packages/netmiko/base_connection.py", line 1153, in establish_connection
+    self.remote_conn_pre.connect(**ssh_connect_params)
+  File "/home/vscode/.local/lib/python3.11/site-packages/paramiko/client.py", line 477, in connect
+    self._auth(
+  File "/home/vscode/.local/lib/python3.11/site-packages/paramiko/client.py", line 779, in _auth
+    raise saved_exception
+  File "/home/vscode/.local/lib/python3.11/site-packages/paramiko/client.py", line 766, in _auth
+    self._transport.auth_password(username, password)
+  File "/home/vscode/.local/lib/python3.11/site-packages/paramiko/transport.py", line 1534, in auth_password
+    return self.auth_handler.wait_for_response(my_event)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vscode/.local/lib/python3.11/site-packages/paramiko/auth_handler.py", line 227, in wait_for_response
+    raise e
+paramiko.ssh_exception.AuthenticationException: Authentication failed.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspaces/SDN-Group-Project/src/app.py", line 60, in index
+    message = backup_configuration(
+              ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/SDN-Group-Project/src/backup.py", line 144, in backup_configuration
+    return backup.run_backup()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/SDN-Group-Project/src/backup.py", line 67, in run_backup
+    with ConnectHandler(**self.device) as connection:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vscode/.local/lib/python3.11/site-packages/netmiko/ssh_dispatcher.py", line 516, in ConnectHandler
+    return ConnectionClass(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vscode/.local/lib/python3.11/site-packages/netmiko/base_connection.py", line 491, in __init__
+    self._open()
+  File "/home/vscode/.local/lib/python3.11/site-packages/netmiko/base_connection.py", line 509, in _open
+    self.establish_connection()
+  File "/home/vscode/.local/lib/python3.11/site-packages/netmiko/base_connection.py", line 1190, in establish_connection
+    raise NetmikoAuthenticationException(msg)
+netmiko.exceptions.NetmikoAuthenticationException: Authentication to device failed.
+
+Common causes of this problem are:
+1. Invalid username and password
+2. Incorrect SSH-key file
+3. Connecting to the wrong device
+
+Device settings: cisco_ios devnetsandboxiosxec8k.cisco.com:22
+
+
+Authentication failed.
+2026-12-12 16:50:45,862 - INFO - 127.0.0.1 - - [12/Dec/2026 16:50:45] "[32mPOST / HTTP/1.1[0m" 302 -
+2026-12-12 16:50:45,881 - INFO - Accessed index route
+2026-12-12 16:50:45,887 - INFO - Rendering index page
+2026-12-12 16:50:45,888 - INFO - Rendering index page with message and status
+2026-12-12 16:50:45,889 - INFO - 127.0.0.1 - - [12/Dec/2026 16:50:45] "GET / HTTP/1.1" 200 -
+2026-12-12 16:51:04,902 - INFO - Accessed index route
+2026-12-12 16:51:04,902 - INFO - Rendering index page
+2026-12-12 16:51:04,903 - INFO - POST request received for backup operation
+2026-12-12 16:51:04,903 - INFO - Attempting to perform backup operation
+2026-12-12 16:51:04,904 - INFO - START_BACKUP_STARTED
+2026-12-12 16:51:08,632 - ERROR - BACKUP_FAILED: NetmikoTimeoutException: DNS failure--the hostname you provided was not resolvable in DNS: f:22
+2026-12-12 16:51:08,635 - ERROR - Backup operation failed: DNS failure--the hostname you provided was not resolvable in DNS: f:22
+2026-12-12 16:51:08,638 - ERROR - Exception details for general error:
+Traceback (most recent call last):
+  File "/home/vscode/.local/lib/python3.11/site-packages/netmiko/base_connection.py", line 1153, in establish_connection
+    self.remote_conn_pre.connect(**ssh_connect_params)
+  File "/home/vscode/.local/lib/python3.11/site-packages/paramiko/client.py", line 355, in connect
+    to_try = list(self._families_and_addresses(hostname, port))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vscode/.local/lib/python3.11/site-packages/paramiko/client.py", line 201, in _families_and_addresses
+    addrinfos = socket.getaddrinfo(
+                ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/socket.py", line 974, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspaces/SDN-Group-Project/src/app.py", line 60, in index
+    message = backup_configuration(
+              ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/SDN-Group-Project/src/backup.py", line 144, in backup_configuration
+    return backup.run_backup()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/SDN-Group-Project/src/backup.py", line 67, in run_backup
+    with ConnectHandler(**self.device) as connection:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vscode/.local/lib/python3.11/site-packages/netmiko/ssh_dispatcher.py", line 516, in ConnectHandler
+    return ConnectionClass(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vscode/.local/lib/python3.11/site-packages/netmiko/base_connection.py", line 491, in __init__
+    self._open()
+  File "/home/vscode/.local/lib/python3.11/site-packages/netmiko/base_connection.py", line 509, in _open
+    self.establish_connection()
+  File "/home/vscode/.local/lib/python3.11/site-packages/netmiko/base_connection.py", line 1175, in establish_connection
+    raise NetmikoTimeoutException(msg)
+netmiko.exceptions.NetmikoTimeoutException: DNS failure--the hostname you provided was not resolvable in DNS: f:22
+2026-12-12 16:51:08,677 - INFO - 127.0.0.1 - - [12/Dec/2026 16:51:08] "[32mPOST / HTTP/1.1[0m" 302 -
+2026-12-12 16:51:08,689 - INFO - Accessed index route
+2026-12-12 16:51:08,693 - INFO - Rendering index page
+2026-12-12 16:51:08,700 - INFO - Rendering index page with message and status
+2026-12-12 16:51:08,703 - INFO - 127.0.0.1 - - [12/Dec/2026 16:51:08] "GET / HTTP/1.1" 200 -
+2026-12-12 17:20:14,552 - INFO - log directory and backup directory are set up: /workspaces/SDN-Group-Project/logs, /workspaces/SDN-Group-Project/backups
+2026-12-12 17:20:15,393 - INFO - Starting Flask application at 2026-12-12 17:20:15.393546
+2026-12-12 17:20:15,403 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://172.17.0.2:5000
+2026-12-12 17:20:15,404 - INFO - [33mPress CTRL+C to quit[0m
+2026-12-12 17:20:35,026 - INFO - Accessed index route
+2026-12-12 17:20:35,027 - INFO - Rendering index page
+2026-12-12 17:20:35,027 - INFO - Rendering index page with message and status
+2026-12-12 17:20:35,037 - INFO - 127.0.0.1 - - [12/Dec/2026 17:20:35] "GET / HTTP/1.1" 200 -
+2026-12-12 17:20:35,123 - INFO - 127.0.0.1 - - [12/Dec/2026 17:20:35] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-12-12 17:20:39,626 - INFO - Accessed index route
+2026-12-12 17:20:39,628 - INFO - Rendering index page
+2026-12-12 17:20:39,629 - INFO - POST request received for backup operation
+2026-12-12 17:20:39,630 - INFO - Attempting to perform backup operation
+2026-12-12 17:20:39,630 - INFO - START_BACKUP_STARTED
+2026-12-12 17:20:43,373 - ERROR - Backup operation failed with an unexpected error
+Traceback (most recent call last):
+  File "/home/vscode/.local/lib/python3.11/site-packages/netmiko/base_connection.py", line 1153, in establish_connection
+    self.remote_conn_pre.connect(**ssh_connect_params)
+  File "/home/vscode/.local/lib/python3.11/site-packages/paramiko/client.py", line 355, in connect
+    to_try = list(self._families_and_addresses(hostname, port))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vscode/.local/lib/python3.11/site-packages/paramiko/client.py", line 201, in _families_and_addresses
+    addrinfos = socket.getaddrinfo(
+                ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/socket.py", line 974, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspaces/SDN-Group-Project/src/app.py", line 60, in index
+    message = backup_configuration(
+              ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/SDN-Group-Project/src/backup.py", line 137, in backup_configuration
+    return backup.run_backup()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/SDN-Group-Project/src/backup.py", line 67, in run_backup
+    with ConnectHandler(**self.device) as connection:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vscode/.local/lib/python3.11/site-packages/netmiko/ssh_dispatcher.py", line 516, in ConnectHandler
+    return ConnectionClass(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vscode/.local/lib/python3.11/site-packages/netmiko/base_connection.py", line 491, in __init__
+    self._open()
+  File "/home/vscode/.local/lib/python3.11/site-packages/netmiko/base_connection.py", line 509, in _open
+    self.establish_connection()
+  File "/home/vscode/.local/lib/python3.11/site-packages/netmiko/base_connection.py", line 1175, in establish_connection
+    raise NetmikoTimeoutException(msg)
+netmiko.exceptions.NetmikoTimeoutException: DNS failure--the hostname you provided was not resolvable in DNS: a:22
+2026-12-12 17:20:43,389 - INFO - 127.0.0.1 - - [12/Dec/2026 17:20:43] "[32mPOST / HTTP/1.1[0m" 302 -
+2026-12-12 17:20:43,426 - INFO - Accessed index route
+2026-12-12 17:20:43,427 - INFO - Rendering index page
+2026-12-12 17:20:43,427 - INFO - Rendering index page with message and status
+2026-12-12 17:20:43,429 - INFO - 127.0.0.1 - - [12/Dec/2026 17:20:43] "GET / HTTP/1.1" 200 -
+2026-12-12 17:21:04,827 - INFO - Accessed index route
+2026-12-12 17:21:04,828 - INFO - Rendering index page
+2026-12-12 17:21:04,829 - INFO - POST request received for backup operation
+2026-12-12 17:21:04,829 - INFO - Attempting to perform backup operation
+2026-12-12 17:21:04,830 - INFO - START_BACKUP_STARTED
+2026-12-12 17:21:05,004 - INFO - Connected (version 2.0, client Cisco-1.25)
+2026-12-12 17:21:07,268 - INFO - Authentication (password) failed.
+2026-12-12 17:21:07,269 - ERROR - Backup operation failed with an unexpected error
+Traceback (most recent call last):
+  File "/home/vscode/.local/lib/python3.11/site-packages/netmiko/base_connection.py", line 1153, in establish_connection
+    self.remote_conn_pre.connect(**ssh_connect_params)
+  File "/home/vscode/.local/lib/python3.11/site-packages/paramiko/client.py", line 477, in connect
+    self._auth(
+  File "/home/vscode/.local/lib/python3.11/site-packages/paramiko/client.py", line 779, in _auth
+    raise saved_exception
+  File "/home/vscode/.local/lib/python3.11/site-packages/paramiko/client.py", line 766, in _auth
+    self._transport.auth_password(username, password)
+  File "/home/vscode/.local/lib/python3.11/site-packages/paramiko/transport.py", line 1534, in auth_password
+    return self.auth_handler.wait_for_response(my_event)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vscode/.local/lib/python3.11/site-packages/paramiko/auth_handler.py", line 227, in wait_for_response
+    raise e
+paramiko.ssh_exception.AuthenticationException: Authentication failed.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspaces/SDN-Group-Project/src/app.py", line 60, in index
+    message = backup_configuration(
+              ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/SDN-Group-Project/src/backup.py", line 137, in backup_configuration
+    return backup.run_backup()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/SDN-Group-Project/src/backup.py", line 67, in run_backup
+    with ConnectHandler(**self.device) as connection:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vscode/.local/lib/python3.11/site-packages/netmiko/ssh_dispatcher.py", line 516, in ConnectHandler
+    return ConnectionClass(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vscode/.local/lib/python3.11/site-packages/netmiko/base_connection.py", line 491, in __init__
+    self._open()
+  File "/home/vscode/.local/lib/python3.11/site-packages/netmiko/base_connection.py", line 509, in _open
+    self.establish_connection()
+  File "/home/vscode/.local/lib/python3.11/site-packages/netmiko/base_connection.py", line 1190, in establish_connection
+    raise NetmikoAuthenticationException(msg)
+netmiko.exceptions.NetmikoAuthenticationException: Authentication to device failed.
+
+Common causes of this problem are:
+1. Invalid username and password
+2. Incorrect SSH-key file
+3. Connecting to the wrong device
+
+Device settings: cisco_ios devnetsandboxiosxec8k.cisco.com:22
+
+
+Authentication failed.
+2026-12-12 17:21:07,275 - INFO - 127.0.0.1 - - [12/Dec/2026 17:21:07] "[32mPOST / HTTP/1.1[0m" 302 -
+2026-12-12 17:21:07,287 - INFO - Accessed index route
+2026-12-12 17:21:07,288 - INFO - Rendering index page
+2026-12-12 17:21:07,291 - INFO - Rendering index page with message and status
+2026-12-12 17:21:07,294 - INFO - 127.0.0.1 - - [12/Dec/2026 17:21:07] "GET / HTTP/1.1" 200 -
